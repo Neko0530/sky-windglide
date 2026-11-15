@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RELEASE ad ids. These are still Google's public TEST ids, which earn nothing.
+     Before publishing, replace all three with the ids from your AdMob account:
+       admob_app_id     AdMob > Apps > App settings > App ID        (has a ~ in it)
+       ad_interstitial  AdMob > Ad units > your Interstitial unit   (has a / in it)
+       ad_rewarded      AdMob > Ad units > your Rewarded unit       (has a / in it) -->
+<resources>
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="ad_interstitial" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="ad_rewarded" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+</resources>
