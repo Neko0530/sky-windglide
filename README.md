@@ -28,3 +28,7 @@ cd android
 `android/release.ps1` (Windows PowerShell) builds a signed `.aab` for Google Play and a signed `.apk`. It creates your own signing key on first run; the key is git-ignored and is never part of this repository.
 
 The release ad ids in `android/app/src/release/res/values/ads.xml` are Google's public test ids. Replace them with your own AdMob ids before publishing.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Suraj Narayanan Kutty.
