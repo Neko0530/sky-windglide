@@ -28,7 +28,7 @@
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
-// ---------------------------------------------------------------- helpers
+// helpers
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const lerp = (a, b, t) => a + (b - a) * t;
 const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
@@ -41,7 +41,7 @@ function rng(seed) {
   };
 }
 
-// ---------------------------------------------------------------- tuning
+// tuning
 const LEVELS = 100;
 const T = {
   gravity: 520,
@@ -96,7 +96,7 @@ const THEME = {
            mtn: ['66,80,104', '46,58,82'], sea: ['50,78,112', '18,34,60'] },
 };
 
-// ---------------------------------------------------------------- difficulty
+// difficulty
 // Levels 1-10 are a gentle warm-up. From level 11 the terrain is at its
 // tightest; after that the levels get longer and the weather more punishing.
 function difficulty(n) { return n <= 10 ? (n - 1) / 9 * 0.12 : 1; }
@@ -133,7 +133,7 @@ function scenarioFor(n) {
   return pool[Math.floor(rng(n * 977 + 5)() * pool.length)];
 }
 
-// ---------------------------------------------------------------- simulation core
+// simulation core
 function newPlayer() {
   return { x: START.x, y: START.y, vx: T.startSpeed, vy: 0, pitch: 0, boost: T.boostStart, hull: 100,
            air: T.startSpeed, boosting: false, zone: null, haz: null, hurt: 0 };
@@ -280,7 +280,7 @@ function botRun(L, useBoost, offset) {
   return { ok: false, ev: 'timeout', hull: b.p.hull, time: b.n * BOT_DT, x: b.p.x };
 }
 
-// ---------------------------------------------------------------- level generator
+// level generator
 // A level is laid out along a flight path that respects the glide physics: it
 // only descends, except inside updrafts. Rocks and weather are placed around
 // that path, and wisps mark it.
@@ -616,7 +616,7 @@ function getLevel(n, variant) {
   return L;
 }
 
-// ---------------------------------------------------------------- state
+// state
 const SAVE_KEY = 'skyWindglide.v2';
 function loadSave() {
   const s = { unlocked: 1, last: 1, best: {}, var: {} };
@@ -706,7 +706,7 @@ function nextLevel() {
   else goTitle();
 }
 
-// ---------------------------------------------------------------- game events
+// game events
 function step(dt, inp) {
   G.time += dt;
   const ev = simStep(P, LV, inp, dt, ST);
@@ -768,7 +768,7 @@ function win() {
   [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.32, { delay: i * 0.11, vol: 0.2, type: 'triangle' }));
 }
 
-// ---------------------------------------------------------------- ads
+// ads
 // Ads exist only inside the Android app, which provides window.AndroidAds
 // (see Ads.java). In a browser none of this does anything.
 const Ads = {
@@ -832,7 +832,7 @@ function revive() {
   const tg = camTarget(); cam.x = tg.x; cam.y = tg.y;
 }
 
-// ---------------------------------------------------------------- audio
+// audio
 const audio = { ctx: null, master: null, windGain: null, windFilter: null, noiseBuf: null, muted: false };
 function audioInit() {
   if (audio.ctx) { if (audio.ctx.state === 'suspended') audio.ctx.resume(); return; }
@@ -890,7 +890,7 @@ function updateWindSound() {
   audio.windFilter.frequency.setTargetAtTime(freq, c.currentTime, 0.12);
 }
 
-// ---------------------------------------------------------------- input
+// input
 const keys = {};
 const touch = { ids: new Map() };
 addEventListener('keydown', e => {
@@ -974,7 +974,7 @@ function readInput() {
   return { pitch: (down ? 1 : 0) - (up ? 1 : 0), boost: !!boost };
 }
 
-// ---------------------------------------------------------------- camera / fx
+// camera / fx
 function camTarget() {
   return {
     x: clamp(P.x - vw * 0.32 + P.vx * 0.18, 0, Math.max(0, LV.w - vw)),
@@ -1026,7 +1026,7 @@ function updateFx(dt) {
   updateWindSound();
 }
 
-// ---------------------------------------------------------------- scenery
+// scenery
 const CLOUD_SPAN = 5200;               // cloud layers repeat every this many pixels
 function makeClouds(seed, f, n) {
   const r = rng(seed), out = [];
@@ -1361,7 +1361,7 @@ function drawPlayer() {
   ctx.restore();
 }
 
-// ---------------------------------------------------------------- HUD
+// HUD
 const fmtLen = s => { s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function fmt(t) {
   const m = Math.floor(t / 60), s = t - m * 60;
@@ -1507,7 +1507,7 @@ function drawOverlay(t) {
   }
 }
 
-// ---------------------------------------------------------------- render
+// render
 function render() {
   const t = fxTime, th = THEME[LV.scen];
   buttons.length = 0;
@@ -1569,7 +1569,7 @@ function render() {
   }
 }
 
-// ---------------------------------------------------------------- loop
+// loop
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.max(1, Math.round(innerWidth * dpr));

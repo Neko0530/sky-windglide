@@ -75,7 +75,7 @@ final class Ads {
         }).start();
     }
 
-    // ------------------------------------------------------------ loading
+    // loading
 
     private void loadInterstitial() {
         if (activity.isDestroyed()) return;
@@ -111,7 +111,7 @@ final class Ads {
                 });
     }
 
-    // ------------------------------------------------------------ showing
+    // showing
 
     private void showInterstitialNow() {
         InterstitialAd ad = interstitial;
@@ -173,7 +173,7 @@ final class Ads {
         }, 250);
     }
 
-    // ------------------------------------------------------------ called from the game (not on the main thread)
+    // called from the game (not on the main thread)
 
     @JavascriptInterface
     public boolean interstitialReady() {
